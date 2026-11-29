@@ -57,7 +57,18 @@ def fetch_days():
     return days, today
 
 
-def streaks(days, today):
+FREEZE_FILE = os.environ.get("STREAK_FREEZES", "scripts/streak_freezes.json")
+
+
+def load_freezes():
+    try:
+        with open(FREEZE_FILE) as f:
+            return {date.fromisoformat(e["date"]) for e in json.load(f)}
+    except FileNotFoundError:
+        return set()
+
+
+def streaks(days, today, freezes=frozenset()):
     ordered = sorted(days)
     total = sum(days.values())
     first = next((d for d in ordered if days[d] > 0), today)
@@ -71,17 +82,21 @@ def streaks(days, today):
             run_len += 1
             if run_len > longest[0]:
                 longest = (run_len, run_start, d)
-        else:
+        elif d not in freezes:
             run_len = 0
 
     # Current streak: today without contributions does not break it yet.
     end = today if days.get(today, 0) > 0 else today - timedelta(days=1)
-    current, d = 0, end
-    while days.get(d, 0) > 0:
-        current += 1
+    run, d = [], end
+    while days.get(d, 0) > 0 or d in freezes:
+        run.append(d)
         d -= timedelta(days=1)
-    current_range = (d + timedelta(days=1), end) if current else (None, None)
-    return total, first, current, current_range, longest
+    while run and days.get(run[-1], 0) == 0:
+        run.pop()
+    current = sum(1 for x in run if days.get(x, 0) > 0)
+    used = len(run) - current
+    current_range = (run[-1], end) if current else (None, None)
+    return total, first, current, current_range, longest, used
 
 
 def fmt(d, today):
@@ -96,7 +111,7 @@ def span(a, b, today):
     return fmt(a, today) if a == b else f"{fmt(a, today)} - {fmt(b, today)}"
 
 
-def render(total, first, current, cur_range, longest, today):
+def render(total, first, current, cur_range, longest, used, today):
     total_range = f"{fmt(first, today)} - Present"
     cur_text = span(cur_range[0], cur_range[1], today)
     long_text = span(longest[1], longest[2], today)
@@ -125,6 +140,7 @@ def render(total, first, current, cur_range, longest, today):
       <text x="247.5" y="80" fill="{NUM}" font-size="28" font-weight="700">{current}</text>
       <text x="247.5" y="140" fill="{LABEL}" font-size="14" font-weight="700">Current Streak</text>
       <text x="247.5" y="166" fill="{DATES}" font-size="12">{cur_text}</text>
+      {f'<text x="247.5" y="184" fill="#7fd3ff" font-size="11">&#10052; {used} freeze day{"s" if used != 1 else ""} used</text>' if used else ''}
     </g>
     <g class="fade d3">
       <text x="412.5" y="79" fill="{NUM}" font-size="28" font-weight="700">{longest[0]}</text>
@@ -140,7 +156,7 @@ def main():
     if not TOKEN:
         sys.exit("GITHUB_TOKEN is not set")
     days, today = fetch_days()
-    svg = render(*streaks(days, today), today)
+    svg = render(*streaks(days, today, load_freezes()), today)
     os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
     with open(OUT, "w") as f:
         f.write(svg)
