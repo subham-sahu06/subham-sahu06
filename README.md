@@ -109,22 +109,22 @@ class SubhamSahu:
 <tr>
 <td><b>OpenPrinting</b><br/><sub>The Linux Foundation</sub></td>
 <td><a href="https://github.com/OpenPrinting/legacy-drivers/pull/39">legacy-drivers #39</a>: Preserved the <code>xes</code>, <code>oki4w</code> and <code>ln03</code> Ghostscript contrib drivers (8 devices) from Ghostscript 10.07.1, with provenance, Foomatic PPD sources and build test results (Priority 1, first batch of #35)</td>
-<td><img src="https://img.shields.io/badge/In%20Review-0d1117?style=flat-square&logo=github&logoColor=26A641" alt="In review" /></td>
+<td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
 <tr>
 <td><b>OpenPrinting</b><br/><sub>The Linux Foundation</sub></td>
 <td><a href="https://github.com/OpenPrinting/legacy-drivers/pull/34">legacy-drivers #34</a>: Preserved four drivers found in foomatic-db (lbp660, c2070, ml85p, lpstyl), recovered from the Wayback Machine, with provenance, license notes and build test results</td>
-<td><img src="https://img.shields.io/badge/In%20Review-0d1117?style=flat-square&logo=github&logoColor=26A641" alt="In review" /></td>
+<td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
 <tr>
 <td><b>OpenPrinting</b><br/><sub>The Linux Foundation</sub></td>
 <td><a href="https://github.com/OpenPrinting/legacy-drivers/pull/38">legacy-drivers #38</a>: Add pentaxpj and pocketjet drivers for the Pentax PocketJet from the OpenPrinting download space</td>
-<td><img src="https://img.shields.io/badge/In%20Review-0d1117?style=flat-square&logo=github&logoColor=26A641" alt="In review" /></td>
+<td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
 <tr>
 <td><b>OpenPrinting</b><br/><sub>The Linux Foundation</sub></td>
 <td><a href="https://github.com/OpenPrinting/legacy-drivers/pull/37">legacy-drivers #37</a>: Add dplix driver for the Dell 3010cn from the OpenPrinting download space</td>
-<td><img src="https://img.shields.io/badge/In%20Review-0d1117?style=flat-square&logo=github&logoColor=26A641" alt="In review" /></td>
+<td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
 <tr>
 <td><b>AuralisOS</b><br/><sub>Alpine-based Linux OS</sub></td>
