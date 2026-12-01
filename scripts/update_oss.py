@@ -78,10 +78,13 @@ def to_rows(items, overrides):
             continue  # closed without merge: don't show
         key = f"{repo}#{number}"
         ov = overrides.get(key, {})
+        # "owner", "repo" and "repo_url" in oss_overrides.json file a PR under
+        # another repository, e.g. a PR to a contributor's fork of an
+        # organization's repository.
         rows.append({
-            "owner": owner,
-            "repo": name,
-            "repo_url": f"https://github.com/{repo}",
+            "owner": ov.get("owner", owner),
+            "repo": ov.get("repo", name),
+            "repo_url": ov.get("repo_url", f"https://github.com/{repo}"),
             "merged": merged,
             "created": it["created_at"],
             "org": ov.get("org", owner),
