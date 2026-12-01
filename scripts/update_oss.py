@@ -1,9 +1,12 @@
-"""Update the "Open Source Contributions" table in README.md.
+"""Update the "Open Source Contributions" section in README.md.
 
 Finds every pull request by USERNAME in repositories that USERNAME does not
 own (so PRs into your own forks are skipped), keeps the ones that are open or
-merged, and rewrites the table between the OSS-CONTRIBUTIONS markers in the
-same style as the rest of the profile.
+merged, and rewrites the section between the OSS-CONTRIBUTIONS markers.
+
+The section starts with a row of totals. Below it every organization gets
+its own collapsible card (click to open). Inside a card the PRs are grouped
+by repository, strongest first.
 
 Your own wording for a PR can be kept in scripts/oss_overrides.json.
 """
@@ -31,6 +34,12 @@ MERGED_BADGE = ('<img src="https://img.shields.io/badge/Merged-39D353?style=flat
 ORG_SUBS = {
     "openprinting": "The Linux Foundation",
 }
+
+# Logo shown next to an organization's name. Keys are lower-case repo owners.
+ORG_LOGOS = {
+    "openprinting": "https://github.com/OpenPrinting.png?size=64",
+}
+ORG_EMOJI = "🧩"  # used when an organization has no logo
 
 OPEN_BADGE = ('<img src="https://img.shields.io/badge/In%20Review-0d1117?style=flat-square'
               '&logo=github&logoColor=26A641" alt="In review" />')
@@ -70,6 +79,9 @@ def to_rows(items, overrides):
         key = f"{repo}#{number}"
         ov = overrides.get(key, {})
         rows.append({
+            "owner": owner,
+            "repo": name,
+            "repo_url": f"https://github.com/{repo}",
             "merged": merged,
             "created": it["created_at"],
             "org": ov.get("org", owner),
@@ -88,20 +100,76 @@ def to_rows(items, overrides):
     return rows
 
 
-def render(rows):
-    out = [START, "<table>", "<tr><th>Organization</th><th>Contribution</th><th>Status</th></tr>"]
+def badge(label, message, color, logo=None):
+    """A flat shields.io badge. label may be empty."""
+    def esc(t):
+        return urllib.parse.quote(t.replace("-", "--").replace("_", "__"))
+    path = f"{esc(label)}-{esc(message)}-{color}" if label else f"{esc(message)}-{color}"
+    url = f"https://img.shields.io/badge/{path}?style=flat-square&labelColor=0d1117"
+    if logo:
+        url += f"&logo={logo}&logoColor=39D353"
+    alt = html.escape(f"{label} {message}".strip())
+    return f'<img src="{url}" alt="{alt}" />'
+
+
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+def group(rows):
+    """[(org, sub, owner, [(repo, repo_url, [row, ...]), ...]), ...] keeping the row order."""
+    orgs = {}
     for r in rows:
-        org = f"<b>{html.escape(r['org'])}</b>"
-        if r["sub"]:
-            org += f"<br/><sub>{html.escape(r['sub'])}</sub>"
-        out += [
-            "<tr>",
-            f"<td>{org}</td>",
-            f'<td><a href="{r["url"]}">{html.escape(r["link_text"])}</a>: {r["desc"]}</td>',
-            f"<td>{MERGED_BADGE if r['merged'] else OPEN_BADGE}</td>",
-            "</tr>",
-        ]
-    out += ["</table>", END]
+        org = orgs.setdefault(r["org"], {"sub": r["sub"], "owner": r["owner"], "repos": {}})
+        org["repos"].setdefault(r["repo"], {"url": r["repo_url"], "rows": []})["rows"].append(r)
+    return [(name, o["sub"], o["owner"],
+             [(repo, d["url"], d["rows"]) for repo, d in o["repos"].items()])
+            for name, o in orgs.items()]
+
+
+def render(rows):
+    merged = sum(r["merged"] for r in rows)
+    groups = group(rows)
+    repos = sum(len(g[3]) for g in groups)
+    out = [START, '<p align="center">',
+           "  " + badge("Pull requests", str(len(rows)), "39D353", "github"),
+           "  " + badge("Merged", str(merged), "39D353", "git"),
+           "  " + badge("In review", str(len(rows) - merged), "26A641", "githubactions"),
+           "  " + badge("Organizations", str(len(groups)), "39D353", "opensourceinitiative"),
+           "  " + badge("Repositories", str(repos), "39D353"),
+           "</p>", "",
+           '<p align="center"><sub>Click an organization to see its pull requests</sub></p>', ""]
+    for org, sub, owner, repo_list in groups:
+        org_rows = [r for _, _, rs in repo_list for r in rs]
+        org_merged = sum(r["merged"] for r in org_rows)
+        logo = ORG_LOGOS.get(owner.lower())
+        icon = (f'<img src="{logo}" width="22" height="22" align="center" alt="" />'
+                if logo else ORG_EMOJI)
+        head = f"{icon} <b>{html.escape(org)}</b>"
+        if sub:
+            head += f" <sub>· {html.escape(sub)}</sub>"
+        stats = badge("", f"{plural(len(org_rows), 'PR')}", "39D353")
+        if org_merged:
+            stats += " " + badge("", f"{org_merged} merged", "238636")
+        if len(org_rows) - org_merged:
+            stats += " " + badge("", f"{len(org_rows) - org_merged} in review", "0d1117")
+        out += ["<details>", f"<summary>{head} &nbsp; {stats}</summary>", "<br/>", "",
+                "<table>",
+                "<tr><th>Repository</th><th>Contribution</th><th>Status</th></tr>"]
+        for repo, repo_url, repo_rows in repo_list:
+            for i, r in enumerate(repo_rows):
+                out.append("<tr>")
+                if i == 0:
+                    out.append(f'<td rowspan="{len(repo_rows)}" valign="top">'
+                               f'<a href="{repo_url}"><b>{html.escape(repo)}</b></a>'
+                               f"<br/><sub>{plural(len(repo_rows), 'PR')}</sub></td>")
+                out += [
+                    f'<td><a href="{r["url"]}">#{r["url"].rsplit("/", 1)[1]}</a>: {r["desc"]}</td>',
+                    f"<td>{MERGED_BADGE if r['merged'] else OPEN_BADGE}</td>",
+                    "</tr>",
+                ]
+        out += ["</table>", "</details>", ""]
+    out.append(END)
     return "\n".join(out)
 
 
