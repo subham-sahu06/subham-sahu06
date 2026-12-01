@@ -101,11 +101,11 @@ def to_rows(items, overrides):
 
 
 def badge(label, message, color, logo=None):
-    """A flat shields.io badge. label may be empty."""
+    """A large shields.io badge. label may be empty."""
     def esc(t):
         return urllib.parse.quote(t.replace("-", "--").replace("_", "__"))
     path = f"{esc(label)}-{esc(message)}-{color}" if label else f"{esc(message)}-{color}"
-    url = f"https://img.shields.io/badge/{path}?style=flat-square&labelColor=0d1117"
+    url = f"https://img.shields.io/badge/{path}?style=for-the-badge&labelColor=0d1117"
     if logo:
         url += f"&logo={logo}&logoColor=39D353"
     alt = html.escape(f"{label} {message}".strip())
@@ -143,17 +143,17 @@ def render(rows):
         org_rows = [r for _, _, rs in repo_list for r in rs]
         org_merged = sum(r["merged"] for r in org_rows)
         logo = ORG_LOGOS.get(owner.lower())
-        icon = (f'<img src="{logo}" width="22" height="22" align="center" alt="" />'
+        icon = (f'<img src="{logo}" width="36" height="36" align="center" alt="" />'
                 if logo else ORG_EMOJI)
-        head = f"{icon} <b>{html.escape(org)}</b>"
+        head = f"{icon} {html.escape(org)}"
         if sub:
             head += f" <sub>· {html.escape(sub)}</sub>"
         stats = badge("", f"{plural(len(org_rows), 'PR')}", "39D353")
         if org_merged:
             stats += " " + badge("", f"{org_merged} merged", "238636")
         if len(org_rows) - org_merged:
-            stats += " " + badge("", f"{len(org_rows) - org_merged} in review", "0d1117")
-        out += ["<details>", f"<summary>{head} &nbsp; {stats}</summary>", "<br/>", "",
+            stats += " " + badge("", f"{len(org_rows) - org_merged} in review", "D29922")
+        out += ["<details>", f"<summary><h3>{head}</h3> &nbsp; {stats}</summary>", "<br/>", "",
                 "<table>",
                 "<tr><th>Repository</th><th>Contribution</th><th>Status</th></tr>"]
         for repo, repo_url, repo_rows in repo_list:
