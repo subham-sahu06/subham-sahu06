@@ -50,9 +50,9 @@ class SubhamSahu:
 
 <!-- OSS-CONTRIBUTIONS:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/Pull%20requests-22-39D353?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=39D353" alt="Pull requests 22" />
+  <img src="https://img.shields.io/badge/Pull%20requests-23-39D353?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=39D353" alt="Pull requests 23" />
   <img src="https://img.shields.io/badge/Merged-22-39D353?style=for-the-badge&labelColor=0d1117&logo=git&logoColor=39D353" alt="Merged 22" />
-  <img src="https://img.shields.io/badge/In%20review-0-26A641?style=for-the-badge&labelColor=0d1117&logo=githubactions&logoColor=39D353" alt="In review 0" />
+  <img src="https://img.shields.io/badge/In%20review-1-26A641?style=for-the-badge&labelColor=0d1117&logo=githubactions&logoColor=39D353" alt="In review 1" />
   <img src="https://img.shields.io/badge/Organizations-3-39D353?style=for-the-badge&labelColor=0d1117&logo=opensourceinitiative&logoColor=39D353" alt="Organizations 3" />
   <img src="https://img.shields.io/badge/Repositories-7-39D353?style=for-the-badge&labelColor=0d1117" alt="Repositories 7" />
 </p>
@@ -60,7 +60,7 @@ class SubhamSahu:
 <p align="center"><sub>Click an organization to see its pull requests</sub></p>
 
 <details>
-<summary><h3><img src="https://github.com/OpenPrinting.png?size=64" width="36" height="36" align="center" alt="" /> OpenPrinting <sub>· The Linux Foundation</sub></h3> &nbsp; <img src="https://img.shields.io/badge/17%20PRs-39D353?style=for-the-badge&labelColor=0d1117" alt="17 PRs" /> <img src="https://img.shields.io/badge/17%20merged-238636?style=for-the-badge&labelColor=0d1117" alt="17 merged" /></summary>
+<summary><h3><img src="https://github.com/OpenPrinting.png?size=64" width="36" height="36" align="center" alt="" /> OpenPrinting <sub>· The Linux Foundation</sub></h3> &nbsp; <img src="https://img.shields.io/badge/18%20PRs-39D353?style=for-the-badge&labelColor=0d1117" alt="18 PRs" /> <img src="https://img.shields.io/badge/17%20merged-238636?style=for-the-badge&labelColor=0d1117" alt="17 merged" /> <img src="https://img.shields.io/badge/1%20in%20review-D29922?style=for-the-badge&labelColor=0d1117" alt="1 in review" /></summary>
 <br/>
 
 <table>
@@ -130,13 +130,17 @@ class SubhamSahu:
 <td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
 <tr>
-<td rowspan="2" valign="top"><a href="https://github.com/OpenPrinting/openprinting.github.io"><b>openprinting.github.io</b></a><br/><sub>2 PRs</sub></td>
+<td rowspan="3" valign="top"><a href="https://github.com/OpenPrinting/openprinting.github.io"><b>openprinting.github.io</b></a><br/><sub>3 PRs</sub></td>
 <td><a href="https://github.com/rue19/openprinting.github.io/pull/1">#1</a>: Square logo boxes, &quot;All sponsors / Become a sponsor&quot; links and a names-only Supporter tier for the new data-driven sponsors pages, asked for by Till Kamppeter in <a href="https://github.com/OpenPrinting/openprinting.github.io/pull/260">#260</a> (TypeScript, Next.js)</td>
 <td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
 <tr>
 <td><a href="https://github.com/rue19/openprinting.github.io/pull/2">#2</a>: Added a <code>logo_shape</code> field so banner logos like the Sovereign Tech Agency wordmark stay readable, and moved STA up to the Diamond tier, from Till's review of <a href="https://github.com/OpenPrinting/openprinting.github.io/pull/260">#260</a> (TypeScript, with tests)</td>
 <td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
+</tr>
+<tr>
+<td><a href="https://github.com/OpenPrinting/openprinting.github.io/pull/266">#266</a>: Sponsors: keep payment amounts out of the published pages</td>
+<td><img src="https://img.shields.io/badge/In%20Review-0d1117?style=flat-square&logo=github&logoColor=26A641" alt="In review" /></td>
 </tr>
 </table>
 </details>
