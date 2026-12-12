@@ -50,8 +50,8 @@ class SubhamSahu:
 
 <!-- OSS-CONTRIBUTIONS:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/Pull%20requests-25-39D353?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=39D353" alt="Pull requests 25" />
-  <img src="https://img.shields.io/badge/Merged-25-39D353?style=for-the-badge&labelColor=0d1117&logo=git&logoColor=39D353" alt="Merged 25" />
+  <img src="https://img.shields.io/badge/Pull%20requests-26-39D353?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=39D353" alt="Pull requests 26" />
+  <img src="https://img.shields.io/badge/Merged-26-39D353?style=for-the-badge&labelColor=0d1117&logo=git&logoColor=39D353" alt="Merged 26" />
   <img src="https://img.shields.io/badge/In%20review-0-26A641?style=for-the-badge&labelColor=0d1117&logo=githubactions&logoColor=39D353" alt="In review 0" />
   <img src="https://img.shields.io/badge/Organizations-3-39D353?style=for-the-badge&labelColor=0d1117&logo=opensourceinitiative&logoColor=39D353" alt="Organizations 3" />
   <img src="https://img.shields.io/badge/Repositories-7-39D353?style=for-the-badge&labelColor=0d1117" alt="Repositories 7" />
@@ -160,13 +160,17 @@ class SubhamSahu:
 </details>
 
 <details>
-<summary><h3>🧩 Swatikantamishra8</h3> &nbsp; <img src="https://img.shields.io/badge/6%20PRs-39D353?style=for-the-badge&labelColor=0d1117" alt="6 PRs" /> <img src="https://img.shields.io/badge/6%20merged-238636?style=for-the-badge&labelColor=0d1117" alt="6 merged" /></summary>
+<summary><h3>🧩 Swatikantamishra8</h3> &nbsp; <img src="https://img.shields.io/badge/7%20PRs-39D353?style=for-the-badge&labelColor=0d1117" alt="7 PRs" /> <img src="https://img.shields.io/badge/7%20merged-238636?style=for-the-badge&labelColor=0d1117" alt="7 merged" /></summary>
 <br/>
 
 <table>
 <tr><th>Repository</th><th>Contribution</th><th>Status</th></tr>
 <tr>
-<td rowspan="6" valign="top"><a href="https://github.com/Swatikantamishra8/AuralisOS"><b>AuralisOS</b></a><br/><sub>6 PRs</sub></td>
+<td rowspan="7" valign="top"><a href="https://github.com/Swatikantamishra8/AuralisOS"><b>AuralisOS</b></a><br/><sub>7 PRs</sub></td>
+<td><a href="https://github.com/Swatikantamishra8/AuralisOS/pull/59">#59</a>: fix(store,hydrate): verify SHA-256 of downloads and show the real install status</td>
+<td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
+</tr>
+<tr>
 <td><a href="https://github.com/Swatikantamishra8/AuralisOS/pull/51">#51</a>: fix(debian): detect VirtualBox correctly in auralis-session</td>
 <td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
