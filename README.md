@@ -53,7 +53,7 @@ class SubhamSahu:
   <img src="https://img.shields.io/badge/Pull%20requests-27-39D353?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=39D353" alt="Pull requests 27" />
   <img src="https://img.shields.io/badge/Merged-26-39D353?style=for-the-badge&labelColor=0d1117&logo=git&logoColor=39D353" alt="Merged 26" />
   <img src="https://img.shields.io/badge/In%20review-1-26A641?style=for-the-badge&labelColor=0d1117&logo=githubactions&logoColor=39D353" alt="In review 1" />
-  <img src="https://img.shields.io/badge/Organizations-3-39D353?style=for-the-badge&labelColor=0d1117&logo=opensourceinitiative&logoColor=39D353" alt="Organizations 3" />
+  <img src="https://img.shields.io/badge/Organizations-2-39D353?style=for-the-badge&labelColor=0d1117&logo=opensourceinitiative&logoColor=39D353" alt="Organizations 2" />
   <img src="https://img.shields.io/badge/Repositories-7-39D353?style=for-the-badge&labelColor=0d1117" alt="Repositories 7" />
 </p>
 
@@ -146,27 +146,17 @@ class SubhamSahu:
 </details>
 
 <details>
-<summary><h3>🧩 AuralisOS <sub>· Alpine-based Linux OS</sub></h3> &nbsp; <img src="https://img.shields.io/badge/1%20PR-39D353?style=for-the-badge&labelColor=0d1117" alt="1 PR" /> <img src="https://img.shields.io/badge/1%20merged-238636?style=for-the-badge&labelColor=0d1117" alt="1 merged" /></summary>
+<summary><h3>🧩 AuralisOS <sub>· Alpine-based Linux OS</sub></h3> &nbsp; <img src="https://img.shields.io/badge/9%20PRs-39D353?style=for-the-badge&labelColor=0d1117" alt="9 PRs" /> <img src="https://img.shields.io/badge/8%20merged-238636?style=for-the-badge&labelColor=0d1117" alt="8 merged" /> <img src="https://img.shields.io/badge/1%20in%20review-D29922?style=for-the-badge&labelColor=0d1117" alt="1 in review" /></summary>
 <br/>
 
 <table>
 <tr><th>Repository</th><th>Contribution</th><th>Status</th></tr>
 <tr>
-<td rowspan="1" valign="top"><a href="https://github.com/Swatikantamishra8/AuralisOS"><b>AuralisOS</b></a><br/><sub>1 PR</sub></td>
+<td rowspan="9" valign="top"><a href="https://github.com/Swatikantamishra8/AuralisOS"><b>AuralisOS</b></a><br/><sub>9 PRs</sub></td>
 <td><a href="https://github.com/Swatikantamishra8/AuralisOS/pull/7">#7</a>: Tested the VM ISO in QEMU/KVM and fixed 8 issues in separate commits: zram swap was never created (<code>150%: bad number</code>), <code>binfmt_misc</code> was not mounted so .exe and .dmg files never reached the router, iwd did not start, the router prompt defaulted to Yes, VirtualBox detection matched every machine, and two boot errors (Shell, Go)</td>
 <td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
-</table>
-</details>
-
-<details>
-<summary><h3>🧩 Swatikantamishra8</h3> &nbsp; <img src="https://img.shields.io/badge/8%20PRs-39D353?style=for-the-badge&labelColor=0d1117" alt="8 PRs" /> <img src="https://img.shields.io/badge/7%20merged-238636?style=for-the-badge&labelColor=0d1117" alt="7 merged" /> <img src="https://img.shields.io/badge/1%20in%20review-D29922?style=for-the-badge&labelColor=0d1117" alt="1 in review" /></summary>
-<br/>
-
-<table>
-<tr><th>Repository</th><th>Contribution</th><th>Status</th></tr>
 <tr>
-<td rowspan="8" valign="top"><a href="https://github.com/Swatikantamishra8/AuralisOS"><b>AuralisOS</b></a><br/><sub>8 PRs</sub></td>
 <td><a href="https://github.com/Swatikantamishra8/AuralisOS/pull/59">#59</a>: fix(store,hydrate): verify SHA-256 of downloads and show the real install status</td>
 <td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
