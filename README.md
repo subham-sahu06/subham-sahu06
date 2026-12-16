@@ -50,9 +50,9 @@ class SubhamSahu:
 
 <!-- OSS-CONTRIBUTIONS:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/Pull%20requests-27-39D353?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=39D353" alt="Pull requests 27" />
+  <img src="https://img.shields.io/badge/Pull%20requests-28-39D353?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=39D353" alt="Pull requests 28" />
   <img src="https://img.shields.io/badge/Merged-26-39D353?style=for-the-badge&labelColor=0d1117&logo=git&logoColor=39D353" alt="Merged 26" />
-  <img src="https://img.shields.io/badge/In%20review-1-26A641?style=for-the-badge&labelColor=0d1117&logo=githubactions&logoColor=39D353" alt="In review 1" />
+  <img src="https://img.shields.io/badge/In%20review-2-26A641?style=for-the-badge&labelColor=0d1117&logo=githubactions&logoColor=39D353" alt="In review 2" />
   <img src="https://img.shields.io/badge/Organizations-3-39D353?style=for-the-badge&labelColor=0d1117&logo=opensourceinitiative&logoColor=39D353" alt="Organizations 3" />
   <img src="https://img.shields.io/badge/Repositories-7-39D353?style=for-the-badge&labelColor=0d1117" alt="Repositories 7" />
 </p>
@@ -160,13 +160,13 @@ class SubhamSahu:
 </details>
 
 <details>
-<summary><h3>🧩 Swatikantamishra8</h3> &nbsp; <img src="https://img.shields.io/badge/8%20PRs-39D353?style=for-the-badge&labelColor=0d1117" alt="8 PRs" /> <img src="https://img.shields.io/badge/7%20merged-238636?style=for-the-badge&labelColor=0d1117" alt="7 merged" /> <img src="https://img.shields.io/badge/1%20in%20review-D29922?style=for-the-badge&labelColor=0d1117" alt="1 in review" /></summary>
+<summary><h3>🧩 Swatikantamishra8</h3> &nbsp; <img src="https://img.shields.io/badge/9%20PRs-39D353?style=for-the-badge&labelColor=0d1117" alt="9 PRs" /> <img src="https://img.shields.io/badge/7%20merged-238636?style=for-the-badge&labelColor=0d1117" alt="7 merged" /> <img src="https://img.shields.io/badge/2%20in%20review-D29922?style=for-the-badge&labelColor=0d1117" alt="2 in review" /></summary>
 <br/>
 
 <table>
 <tr><th>Repository</th><th>Contribution</th><th>Status</th></tr>
 <tr>
-<td rowspan="8" valign="top"><a href="https://github.com/Swatikantamishra8/AuralisOS"><b>AuralisOS</b></a><br/><sub>8 PRs</sub></td>
+<td rowspan="9" valign="top"><a href="https://github.com/Swatikantamishra8/AuralisOS"><b>AuralisOS</b></a><br/><sub>9 PRs</sub></td>
 <td><a href="https://github.com/Swatikantamishra8/AuralisOS/pull/59">#59</a>: fix(store,hydrate): verify SHA-256 of downloads and show the real install status</td>
 <td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
 </tr>
@@ -193,6 +193,10 @@ class SubhamSahu:
 <tr>
 <td><a href="https://github.com/Swatikantamishra8/AuralisOS/pull/8">#8</a>: Add MIT license</td>
 <td><img src="https://img.shields.io/badge/Merged-39D353?style=flat-square&logo=github&logoColor=0d1117" alt="Merged" /></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Swatikantamishra8/AuralisOS/pull/103">#103</a>: ci(lint): fix the ShellCheck action version so the job actually runs</td>
+<td><img src="https://img.shields.io/badge/In%20Review-0d1117?style=flat-square&logo=github&logoColor=26A641" alt="In review" /></td>
 </tr>
 <tr>
 <td><a href="https://github.com/Swatikantamishra8/AuralisOS/pull/62">#62</a>: fix(store): run auralis-hydrate asynchronously so the UI never freezes</td>
