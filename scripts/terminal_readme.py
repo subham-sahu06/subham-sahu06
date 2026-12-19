@@ -223,7 +223,11 @@ def load_freezes():
         return frozenset()
     if isinstance(d, dict):
         d = d.get("freezes") or d.get("dates") or [k for k in d if len(k) >= 10 and k[4] == "-"]
-    return frozenset(str(x)[:10] for x in d)
+    out = set()
+    for x in d:  # items can be "YYYY-MM-DD" or {"date": "YYYY-MM-DD", "reason": "..."}
+        if isinstance(x, dict): x = x.get("date", "")
+        out.add(str(x)[:10])
+    return frozenset(out)
 
 def streak(u):
     cal = u["contributionsCollection"]["contributionCalendar"]; weeks = cal["weeks"][-53:]
