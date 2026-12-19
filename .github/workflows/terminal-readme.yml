@@ -1,0 +1,34 @@
+name: Terminal README
+
+on:
+  schedule:
+    - cron: "17 0 * * *"   # every day, 05:47 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/terminal_readme.py]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Build SVG cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python scripts/terminal_readme.py
+      - name: Commit cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/terminal/
+          git diff --cached --quiet || git commit -m "chore: refresh terminal README cards"
+          git push
