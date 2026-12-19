@@ -211,36 +211,62 @@ def stats(u):
         b.append(t(gx + 190, y, name, TXT, 12)); b.append(t(W - 28, y, f"{v/tot*100:.1f}%", MUTED, 12, anchor="end"))
     return svg(250, "".join(b))
 
+FREEZE_FILE = os.environ.get("STREAK_FREEZES", os.path.join(os.path.dirname(__file__), "streak_freezes.json"))
+
+def load_freezes():
+    """Same freeze list as scripts/streak_card.py: a JSON list of YYYY-MM-DD dates
+    (or an object holding that list under "freezes" / "dates")."""
+    try:
+        with open(FREEZE_FILE) as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return frozenset()
+    if isinstance(d, dict):
+        d = d.get("freezes") or d.get("dates") or [k for k in d if len(k) >= 10 and k[4] == "-"]
+    return frozenset(str(x)[:10] for x in d)
+
 def streak(u):
     cal = u["contributionsCollection"]["contributionCalendar"]; weeks = cal["weeks"][-53:]
     days = [d for w in weeks for d in w["contributionDays"]]
-    cur = 0
-    for d in reversed(days):
-        if d["contributionCount"] > 0: cur += 1
-        elif d["date"] != dt.date.today().isoformat(): break
+    cnt = {d["date"]: d["contributionCount"] for d in days}
+    fz = load_freezes(); today = dt.date.today()
+    # current streak: today may still be empty; a frozen day keeps the streak alive
+    cur = used = 0; d = today
+    if cnt.get(d.isoformat(), 0) == 0 and d.isoformat() not in fz:
+        d -= dt.timedelta(days=1)
+    while cnt.get(d.isoformat(), 0) > 0 or d.isoformat() in fz:
+        cur += 1; used += cnt.get(d.isoformat(), 0) == 0
+        d -= dt.timedelta(days=1)
     best = run = 0
-    for d in days:
-        run = run + 1 if d["contributionCount"] else 0; best = max(best, run)
-    mx = max((d["contributionCount"] for d in days), default=1) or 1
+    for x in days:
+        if x["contributionCount"] > 0 or x["date"] in fz: run += 1
+        else: run = 0
+        best = max(best, run)
+    best = max(best, cur)
+    mx = max((x["contributionCount"] for x in days), default=1) or 1
     b = [head(34, "streak", "git log --since='1 year' | wc -l")]; cell, x0, y0 = 11, 52, 74
-    names = ["Mon", "", "Wed", "", "Fri", "", ""]
-    for i, nme in enumerate(names):
+    for i, nme in enumerate(["Mon", "", "Wed", "", "Fri", "", ""]):
         if nme: b.append(t(20, y0 + i * (cell + 3) + 9, nme, MUTED, 9))
     last = None
     for wi, w in enumerate(weeks):
-        for d in w["contributionDays"]:
-            day = dt.date.fromisoformat(d["date"]); r = (day.weekday())
-            if day.day <= 7 and day.month != last and r == 0 or (wi == 0 and last is None):
+        for x in w["contributionDays"]:
+            day = dt.date.fromisoformat(x["date"]); r = day.weekday()
+            if (day.day <= 7 and day.month != last and r == 0) or (wi == 0 and last is None):
                 b.append(t(x0 + wi * (cell + 3), y0 - 8, day.strftime("%b"), MUTED, 9)); last = day.month
-            c = d["contributionCount"]; lvl = 0 if c == 0 else 1 + min(3, int(c / mx * 4))
-            b.append(f'<rect class="fade" style="animation-delay:{0.15+wi*0.025:.2f}s" x="{x0+wi*(cell+3)}" y="{y0+r*(cell+3)}" width="{cell}" height="{cell}" rx="2" fill="{SHADES[lvl]}"/>')
+            c = x["contributionCount"]; lvl = 0 if c == 0 else 1 + min(3, int(c / mx * 4))
+            frozen = c == 0 and x["date"] in fz
+            stroke = ' stroke="#7fd3ff" stroke-width="1.2"' if frozen else ""
+            b.append(f'<rect class="fade" style="animation-delay:{0.15+wi*0.025:.2f}s" x="{x0+wi*(cell+3)}" y="{y0+r*(cell+3)}" width="{cell}" height="{cell}" rx="2" fill="{SHADES[lvl]}"{stroke}/>')
     yb = y0 + 7 * (cell + 3) + 34
+    plural = lambda n: f"{n} day" + ("" if n == 1 else "s")
     for i, (big, small) in enumerate([(fmt(cal["totalContributions"]), "contributions this year"),
-                                      (f"{cur} day" + ("" if cur == 1 else "s"), "current streak"), (f"{best} day" + ("" if best == 1 else "s"), "longest streak")]):
+                                      (plural(cur), "current streak"), (plural(best), "longest streak")]):
         x = 52 + i * 260
         b.append(t(x, yb, big, RED, 22, 800, cls="fade", delay=1.4 + i * 0.15))
         b.append(t(x, yb + 18, small, MUTED, 11, cls="fade", delay=1.4 + i * 0.15))
-    return svg(yb + 36, "".join(b))
+    if used:
+        b.append(t(312, yb + 34, f"\u2744 {used} freeze day{'s' if used != 1 else ''} used", "#7fd3ff", 10, cls="fade", delay=1.7))
+    return svg(yb + 46 if used else yb + 36, "".join(b))
 
 def projects(u):
     items = [p for p in u["pinnedItems"]["nodes"] if p][:4]
