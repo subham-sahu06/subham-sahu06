@@ -239,12 +239,13 @@ def streak(u):
     if cnt.get(d.isoformat(), 0) == 0 and d.isoformat() not in fz:
         d -= dt.timedelta(days=1)
     while cnt.get(d.isoformat(), 0) > 0 or d.isoformat() in fz:
-        cur += 1; used += cnt.get(d.isoformat(), 0) == 0
+        active = cnt.get(d.isoformat(), 0) > 0
+        cur += active; used += not active  # a freeze bridges the gap but is not counted as a streak day
         d -= dt.timedelta(days=1)
     best = run = 0
     for x in days:
-        if x["contributionCount"] > 0 or x["date"] in fz: run += 1
-        else: run = 0
+        if x["contributionCount"] > 0: run += 1
+        elif x["date"] not in fz: run = 0
         best = max(best, run)
     best = max(best, cur)
     mx = max((x["contributionCount"] for x in days), default=1) or 1
