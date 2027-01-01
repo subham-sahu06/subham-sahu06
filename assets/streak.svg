@@ -21,13 +21,13 @@
     <g class="fade d2">
       <text x="247.5" y="80" fill="#39d353" font-size="28" font-weight="700">59</text>
       <text x="247.5" y="140" fill="#7ee787" font-size="14" font-weight="700">Current Streak</text>
-      <text x="247.5" y="166" fill="#26a641" font-size="12">Oct 27 - Dec 31</text>
+      <text x="247.5" y="166" fill="#26a641" font-size="12">Oct 27, 2026 - Dec 31, 2026</text>
       <text x="247.5" y="184" fill="#7fd3ff" font-size="11">&#10052; 7 freeze days used</text>
     </g>
     <g class="fade d3">
       <text x="412.5" y="79" fill="#39d353" font-size="28" font-weight="700">59</text>
       <text x="412.5" y="115" fill="#7ee787" font-size="14">Longest Streak</text>
-      <text x="412.5" y="145" fill="#26a641" font-size="12">Oct 27 - Dec 31</text>
+      <text x="412.5" y="145" fill="#26a641" font-size="12">Oct 27, 2026 - Dec 31, 2026</text>
     </g>
   </g>
 </svg>
